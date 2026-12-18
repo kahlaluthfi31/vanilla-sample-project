@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vanilla-bean.lalacodestudio.my.id/sitemap.xml
