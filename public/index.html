@@ -29,31 +29,37 @@
                         rel="stylesheet">
                 <style>
 :root{--bg:#eceee3;--ink:#20150e;--pod:#3a2216;--leaf:#4b5a34;--bloom:#d8cf8a;--mute:#6b6556;--line:#cfd1c2;--d:'Bricolage Grotesque',system-ui,sans-serif;--s:'Newsreader',Georgia,serif}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}html{overflow-x:clip}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;overflow-x:clip}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 body{background:var(--bg);color:var(--ink);font:400 1.1rem/1.6 var(--s)}
 a{color:inherit}:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+img,iframe{max-width:100%}.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
 h1,h2,h3{font-family:var(--d);line-height:1.02;letter-spacing:-.025em;font-weight:700}
 h2{font-size:clamp(2.2rem,5.5vw,4.6rem);max-width:15ch}
 .note{background:var(--ink);color:var(--bloom);font:500 .8rem var(--d);text-align:center;padding:.45rem 1rem}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.8rem clamp(1.2rem,4vw,3rem);font-family:var(--d);font-weight:500;background:rgba(236,238,227,.97);border-bottom:1px solid var(--line)}
-nav div{display:flex;align-items:center}nav .btn{padding:.55rem 1.1rem;font-size:.9rem;margin-left:1.6rem}
+nav .nav-menu{display:flex;align-items:center}nav .btn{padding:.55rem 1.1rem;font-size:.9rem;margin-left:1.6rem}
 nav a{text-decoration:none;margin-left:1.6rem;font-size:.95rem}nav b{font-size:1.15rem;letter-spacing:-.02em}
+.nav-toggle{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:2.75rem;height:2.75rem;padding:.65rem;background:transparent;border:1px solid var(--line);border-radius:.7rem;cursor:pointer}
+.nav-toggle span{display:block;width:1.25rem;height:2px;background:var(--ink);transition:transform .2s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
 .btn{display:inline-block;background:var(--ink);color:var(--bg);font:600 1rem var(--d);padding:.95rem 1.6rem;border-radius:99px;border:0;cursor:pointer;text-decoration:none}
 .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 /* hero */
-.hero{isolation:isolate;min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:7rem 0 4rem}
+.hero{isolation:isolate;min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:clamp(7rem,15vh,10rem) 0 clamp(3rem,8vh,5rem)}
 .tag{display:inline-block;background:var(--ink);color:var(--bloom);font:500 .8rem var(--d);padding:.35rem .85rem;border-radius:99px;margin-bottom:1.4rem}
 .pods{position:absolute;inset:0;width:100%;height:100%;z-index:0;will-change:transform}.pods path{fill:none;stroke-linecap:round}
-.hero .wrap{position:relative;z-index:2}.hero h1{font-size:clamp(2.2rem,5.5vw,4.6rem);max-width:15ch}
-.hero p{max-width:34rem;margin:1.6rem 0 2rem;font-size:1.25rem}.hero .row{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero .wrap{position:relative;z-index:2;min-width:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(2rem,5vw,4rem);align-items:center}.hero-copy{min-width:0}.hero-visual{position:relative;min-width:0;height:clamp(18rem,58svh,34rem);border-radius:999px 999px 1.4rem 1.4rem;overflow:hidden;background:var(--pod);box-shadow:0 1.2rem 3rem #20150e22}.hero-visual img{display:block;width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(2.2rem,4.2vw,4rem);max-width:18ch}
+.hero p{max-width:34rem;margin:clamp(1rem,3vh,1.6rem) 0 clamp(1.2rem,4vh,2rem);font-size:clamp(1.05rem,2.4vw,1.25rem)}.hero .row{display:flex;gap:.8rem;flex-wrap:wrap}
 /* intro */
 .intro{padding:9rem 0 7rem}.intro p{font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.25;max-width:30ch;font-family:var(--d);font-weight:500;letter-spacing:-.02em}
 .intro small{display:block;margin-top:2rem;font-size:1.05rem;color:var(--mute);max-width:46ch;font-family:var(--s)}
 /* process: gambar menempel, teks berjalan */
 #process{background:var(--pod);color:var(--bg);padding:6.5rem 0 5rem}#process .ptitle{font-size:clamp(1.6rem,2.8vw,2.4rem);max-width:none;margin-bottom:1.2rem}
-.pwrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
-.pfig{position:sticky;top:5.5rem;height:calc(100vh - 7.5rem);max-height:40rem;display:flex;flex-direction:column}
+.pwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.pfig{position:sticky;top:5.5rem;height:calc(100vh - 7.5rem);height:calc(100svh - 7.5rem);max-height:40rem;display:flex;flex-direction:column;min-width:0}
 .pbox{position:relative;flex:1;min-height:0;border-radius:1.4rem;overflow:hidden;background:linear-gradient(145deg,#4b5a34,#2a1a10)}
 .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);will-change:opacity,transform;transition:opacity .5s ease,transform .9s ease}.pi.on{opacity:1;transform:none}
 .ps{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .4s ease}.ps.on{opacity:1}
@@ -61,7 +67,7 @@ nav a{text-decoration:none;margin-left:1.6rem;font-size:.95rem}nav b{font-size:1
 .ps h3{font-size:clamp(2rem,4.2vw,3.6rem);margin-bottom:1rem}.ps p{max-width:32rem;font-size:1.2rem;opacity:.88}
 @media(prefers-reduced-motion:reduce){.pi,.ps{transition:none}}
 /* horizontal grades */
-#grades{position:relative;z-index:5;background:var(--bg);overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:5.5rem 0 3rem}
+#grades{position:relative;z-index:5;background:var(--bg);overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:5.5rem 0 3rem}
 .stage{display:flex;flex-direction:column;gap:2rem}
 #grades header{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}#grades h2{font-size:clamp(2rem,4.2vw,3.6rem);max-width:18ch}
 .cnt{font:600 1.1rem var(--d);color:var(--mute);white-space:nowrap}.cnt b{color:var(--ink);font-size:1.6rem}
@@ -75,8 +81,8 @@ nav a{text-decoration:none;margin-left:1.6rem;font-size:.95rem}nav b{font-size:1
 .card p{font-size:1rem}
 /* info */
 .info{padding:7rem 0}
-.spec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch;margin-bottom:4rem}.spec .tbl{margin-bottom:0}
-.simg{position:relative;margin:0;min-height:20rem;border-radius:999px 999px 1.4rem 1.4rem;background:linear-gradient(180deg,#e6e8d2 0%,#cdd6b2 100%)}
+.spec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch;margin-bottom:4rem}.spec>div{min-width:0}.spec .tbl{margin-bottom:0}
+.simg{position:relative;margin:0;min-height:20rem;border-radius:999px 999px 1.4rem 1.4rem;overflow:hidden;background:linear-gradient(180deg,#e6e8d2 0%,#cdd6b2 100%)}
 .simg::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 56%,rgba(216,207,138,.6) 0 38%,transparent 38.4%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 730' preserveAspectRatio='none'%3E%3Cpath d='M-20 200C150 60 400 330 640 170' fill='none' stroke='%23b98a54' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M-20 520C200 420 420 640 640 480' fill='none' stroke='%239bab74' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .simg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1rem;z-index:1;transform:rotate(-40deg) scale(1.3);filter:drop-shadow(0 18px 16px rgba(32,21,14,.35))}
 .spec.noimg{grid-template-columns:1fr}.spec.noimg .simg{display:none}.tbl{width:100%;border-collapse:collapse;margin:2.5rem 0 4rem;font-size:1rem;overflow-x:auto;display:block}
@@ -91,17 +97,25 @@ details{border-top:1px solid var(--line);padding:1.1rem 0}details:last-of-type{b
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.fields .full{grid-column:1/-1}
 textarea{resize:none}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem}
-.map{position:relative;border-radius:1rem;overflow:hidden;background:#ffffff12}.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.mapnote{font-size:.85rem;opacity:.7;align-self:center}
+.map{position:relative;min-width:0;border-radius:1rem;overflow:hidden;background:#ffffff12}.map iframe{display:block;position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;border:0}.mapnote{font-size:.85rem;opacity:.7;align-self:center}
 label{display:block;font:500 .9rem var(--d);margin-bottom:.3rem;opacity:.8}
 input,select,textarea{width:100%;background:#ffffff12;border:1px solid #ffffff33;color:var(--bg);padding:.85rem 1rem;border-radius:.7rem;font:1rem var(--s)}option{color:#000}
 #quote .btn{background:var(--bloom);color:var(--ink)}#quote .btn.alt{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 1.5px var(--bg)}
 footer{padding:2rem 0 3rem;font-size:.95rem;color:var(--mute);background:var(--ink);border-top:1px solid #ffffff22}
-@media(max-width:899px){.pwrap{grid-template-columns:1fr;gap:0}.pfig{top:4.2rem;z-index:2;height:auto;max-height:none;background:var(--pod);padding:.5rem 0 .7rem}#process .ptitle{font-size:1.25rem;margin-bottom:.5rem}.pbox{flex:none;height:27vh}.ps{min-height:44vh}.ps p{font-size:1.05rem}#process{padding-top:5.5rem}nav a:not(.btn){display:none}nav .btn{margin-left:0}.fields{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr}.map{order:3;min-height:18rem}.acts{order:2}.mapnote{order:4}.acts .btn{flex:1 1 100%;text-align:center}.spec{grid-template-columns:1fr}.simg{min-height:18rem;border-radius:4rem 4rem 1.4rem 1.4rem}.simg img{transform:rotate(-8deg) scale(1.05)}.cnt,.prog{display:none}}
+@media(min-width:901px) and (max-width:1200px){.qgrid{grid-template-columns:minmax(0,1fr)}.map{order:3;min-height:18rem}.acts{order:2}.mapnote{order:4}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-visual{display:none}.pwrap{grid-template-columns:minmax(0,1fr);gap:0}.pfig{top:4.2rem;z-index:2;height:auto;max-height:none;background:var(--pod);padding:.5rem 0 .7rem}#process .ptitle{font-size:1.25rem;margin-bottom:.5rem}.pbox{flex:none;height:27vh;height:max(10rem,27svh)}.ps{min-height:44vh;min-height:44svh}.ps p{font-size:1.05rem}#process{padding-top:5.5rem}nav .nav-toggle{display:flex}nav .nav-menu{display:none;position:absolute;top:calc(100% + .5rem);right:clamp(1.2rem,4vw,3rem);width:min(18rem,calc(100vw - 2.4rem));flex-direction:column;align-items:stretch;gap:.2rem;padding:.7rem;background:var(--bg);border:1px solid var(--line);border-radius:.9rem;box-shadow:0 .8rem 2rem #20150e22}nav .nav-menu.is-open{display:flex}nav .nav-menu a{margin:0;padding:.7rem .75rem}nav .nav-menu .btn{margin:0;text-align:center}.fields{grid-template-columns:1fr}.qgrid{grid-template-columns:minmax(0,1fr)}.map{order:3;min-height:18rem}.acts{order:2}.mapnote{order:4}.acts .btn{flex:1 1 100%;text-align:center}.spec{grid-template-columns:minmax(0,1fr)}.simg{min-height:18rem;border-radius:4rem 4rem 1.4rem 1.4rem}.simg img{transform:rotate(-8deg) scale(1.05)}.cnt,.prog{display:none}}
+@media(max-width:599px){body{font-size:1rem}.wrap{padding-inline:1.15rem}.note{font-size:.72rem}.hero{align-items:center;padding-top:6.5rem;padding-bottom:2.5rem}.hero h1{font-size:clamp(2.15rem,10vw,3.2rem)}.hero .tag{font-size:.72rem;max-width:100%}.hero .row{gap:.65rem}.hero .row .btn{padding:.8rem 1.1rem;font-size:.95rem}.intro{padding:6rem 0 5rem}#process{padding-bottom:3rem}.ps{min-height:38svh}.card{flex-basis:min(84vw,24rem);padding:1.5rem}.info{padding:5rem 0}#quote{padding:5rem 0}.tbl{font-size:.9rem}.tbl th,.tbl td{padding:.7rem .8rem .7rem 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
         </head>
         <body>
-                <nav><b>Origin Vanilla</b><div><a href="#process">Process</a><a
+                <nav><b>Origin Vanilla</b><button class="nav-toggle"
+                                type="button" aria-label="Buka menu"
+                                aria-expanded="false" aria-controls="primary-nav">
+                                <span aria-hidden="true"></span><span
+                                        aria-hidden="true"></span><span
+                                        aria-hidden="true"></span></button><div
+                                class="nav-menu" id="primary-nav"><a href="#process">Process</a><a
                                         href="#grades">Grades</a><a
                                         href="#info">Trade terms</a><a
                                         class="btn" href="#quote">Request a
@@ -127,12 +141,9 @@ footer{padding:2rem 0 3rem;font-size:.95rem;color:var(--mute);background:var(--i
                                         stroke="#d8cf8a"
                                         stroke-width="46" /></svg>
                         <div class="wrap">
-                                <div class="tag">Sample project: brand, figures
-                                        and
-                                        specifications are placeholders.</div>
-                                <h1>Indonesian vanilla beans, graded and shipped
-                                        for
-                                        industry.</h1>
+                                <div class="hero-copy">
+                                <div class="tag">Sample project — placeholder data & specs.</div>
+                                <h1>Indonesian vanilla beans, graded and shipped for industry.</h1>
                                 <p>Whole beans, cuts and powder for food
                                         manufacturers, extract
                                         makers and importers. Clear
@@ -143,6 +154,12 @@ footer{padding:2rem 0 3rem;font-size:.95rem;color:var(--mute);background:var(--i
                                                 quote</a><a class="btn alt"
                                                 href="#grades">See the
                                                 grades</a></div>
+                                </div>
+                                <figure class="hero-visual"><img
+                                                src="img/3-curing.jpg"
+                                                alt="Vanilla beans drying on trays"
+                                                fetchpriority="high"
+                                                decoding="async"></figure>
                         </div>
                 </header>
 
@@ -465,8 +482,8 @@ footer{padding:2rem 0 3rem;font-size:.95rem;color:var(--mute);background:var(--i
                                                                 rows="4"></textarea></div>
                                         </div>
                                         <div class="map"><iframe
-                                                        title="Office location map"
-                                                        src="https://maps.google.com/maps?q=Surabaya%2C%20Indonesia&z=11&output=embed"
+                                                        title="Map showing Ciamis, West Java"
+                                                        src="https://www.openstreetmap.org/export/embed.html?bbox=108.298%2C-7.364%2C108.369%2C-7.294&amp;layer=mapnik&amp;marker=-7.3293164%2C108.3336269"
                                                         loading="lazy"
                                                         referrerpolicy="no-referrer-when-downgrade"></iframe></div>
                                         <div class="acts"><button class="btn"
@@ -477,8 +494,10 @@ footer{padding:2rem 0 3rem;font-size:.95rem;color:var(--mute);background:var(--i
                                                         class="btn alt"
                                                         type="submit">Send via
                                                         email</button></div>
-                                        <small class="mapnote">Sample
-                                                location.</small>
+                                        <small class="mapnote">Ciamis, Jawa Barat. <a
+                                                        href="https://www.google.com/maps/search/?api=1&amp;query=-7.3293164%2C108.3336269"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer">Buka di Google Maps</a></small>
                                 </form></div></section>
                 <footer><div class="wrap">Origin Vanilla is a sample project.
                                 Replace
@@ -491,6 +510,14 @@ footer{padding:2rem 0 3rem;font-size:.95rem;color:var(--mute);background:var(--i
                         src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
                 <script src="js/lenis.min.js"></script>
                 <script>
+const menuButton=document.querySelector('.nav-toggle'),menu=document.getElementById('primary-nav');
+const setMenuOpen=open=>{menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Tutup menu':'Buka menu');menu.classList.toggle('is-open',open)};
+const closeMenu=()=>setMenuOpen(false);
+menuButton.addEventListener('click',()=>setMenuOpen(menuButton.getAttribute('aria-expanded')!=='true'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeMenu()});
+addEventListener('resize',()=>{if(innerWidth>899)closeMenu()});
 {const ps=[...document.querySelectorAll('.ps')],pi=[...document.querySelectorAll('.pi')];let at=-1,tick=false;
 const act=()=>{tick=false;const y=innerHeight*(innerWidth<900?.55:.5);let k=0;ps.forEach((x,i)=>{if(x.getBoundingClientRect().top<=y)k=i});
 if(k!==at){at=k;ps.forEach((x,i)=>x.classList.toggle('on',i===k));pi.forEach((m,i)=>m.classList.toggle('on',i===k))}};
